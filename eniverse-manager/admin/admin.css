@@ -1,0 +1,31 @@
+/* Shared admin presentation. Scope all rules to Eniverse Manager screens. */
+.enm-admin #wpbody-content > .wrap { max-width: 1280px; }
+.enm-admin .enm-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin: 24px 0; }
+.enm-admin .enm-heading h1 { padding: 0; font-size: 30px; line-height: 1.25; font-weight: 600; }
+.enm-admin .enm-heading p { color: #50575e; margin: 10px 0 0; font-size: 14px; }
+.enm-admin .enm-heading .enm-eyebrow { color: #a90420; font-size: 11px; font-weight: 700; letter-spacing: .12em; margin: 0 0 8px; }
+.enm-admin .enm-version { background: #fff; border: 1px solid #dcdcde; padding: 6px 12px; border-radius: 20px; color: #50575e; white-space: nowrap; }
+.enm-admin .enm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 20px; margin: 24px 0; }
+.enm-admin .enm-card { display: flex; flex-direction: column; align-items: flex-start; background: #fff; border: 1px solid #dcdcde; padding: 26px; border-radius: 8px; box-sizing: border-box; min-width: 0; }
+.enm-admin .enm-grid .enm-card { min-height: 220px; }
+.enm-admin .enm-card > .dashicons { color: #dd0629; font-size: 32px; width: 52px; height: 52px; display: grid; place-items: center; background: #fff1f3; border-radius: 8px; }
+.enm-admin .enm-card h2 { margin: 16px 0 8px; font-size: 19px; line-height: 1.35; }
+.enm-admin .enm-card p { color: #50575e; font-size: 14px; line-height: 1.6; margin: 0 0 14px; }
+.enm-admin .enm-grid .enm-card > p:last-child { margin: auto 0 0; padding-top: 12px; }
+.enm-admin .enm-settings, .enm-admin .enm-info, .enm-admin .enm-diagnostic-result { margin: 20px 0; }
+.enm-admin .enm-settings h2, .enm-admin .enm-info h2, .enm-admin .enm-diagnostic-result h2 { margin-top: 0; }
+.enm-admin .enm-settings .form-table { width: 100%; }
+.enm-admin .enm-settings .form-table th { width: 220px; }
+.enm-admin .enm-settings select { min-width: min(100%, 340px); max-width: 100%; }
+.enm-admin .enm-settings .description { font-size: 13px; margin-top: 8px; }
+.enm-admin .enm-settings .submit { margin: 0; padding: 16px 0 0; }
+.enm-admin .enm-diagnostic-result .widefat { margin: 8px 0 16px; }
+.enm-admin .enm-nav { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 0 4px; max-width: 1280px; }
+.enm-admin .button-primary, .enm-admin .enm-card .button-secondary { background: #bd0523; border-color: #bd0523; color: #fff; font-weight: 500; }
+.enm-admin .button-primary:hover, .enm-admin .enm-card .button-secondary:hover { background: #9c031c; border-color: #9c031c; color: #fff; }
+.enm-admin .button-primary:focus-visible, .enm-admin .enm-card .button-secondary:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #a90420; }
+@media (max-width: 782px) {
+    .enm-admin .enm-heading h1 { font-size: 24px; }
+    .enm-admin .enm-card { padding: 20px; }
+    .enm-admin .enm-settings .form-table th { width: auto; }
+}

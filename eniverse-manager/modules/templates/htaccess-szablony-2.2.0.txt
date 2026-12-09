@@ -1,0 +1,72 @@
+# ENIVERSE Templates Manager 2.2.0 — public_html/szablony/.htaccess
+# NIE umieszczaj w katalogu glownym WordPressa.
+# Jedna konfiguracja dla wszystkich nowych projektow; nie tworz osobnych plikow w katalogach slugow.
+Options -Indexes -ExecCGI -Includes -MultiViews
+DirectoryIndex index.html
+AcceptPathInfo Off
+
+<IfModule mod_expires.c>
+    ExpiresActive Off
+</IfModule>
+
+RewriteEngine On
+# Blokada innych hostow i katalogow prywatnych, rowniez w podkatalogach.
+RewriteCond %{HTTP_HOST} !^szablony\.eniverse\.pl$ [NC]
+RewriteRule ^ - [F,L]
+RewriteCond %{REQUEST_URI} (^|/)(\.|%2e) [NC]
+RewriteRule ^ - [F,L]
+RewriteRule (^|/)\. - [F,L]
+# Blokada rozszerzen wykonywalnych, w tym wielokrotnych.
+RewriteRule (^|/)[^/]*\.(php[0-9]*|phtml|pht|phar|cgi|fcgi|pl|py|sh|asp|aspx|jsp|shtml|shtm|ini|inc|sql|log|bak|zip|htaccess|htpasswd|var|phps|php-s|sapi)([./]|$) - [F,L,NC]
+# Istniejace katalogi albo istniejace pliki z listy statycznej.
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule !(\.(html?|css|js|mjs|json|txt|jpe?g|png|gif|webp|avif|svg|ico|woff2?|ttf|otf|eot)$|(^|/)(LICENSE|LICENCE|COPYING|NOTICE|AUTHORS|COPYRIGHT)$) - [F,L,NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ - [F,L]
+# Dodatkowa warstwa ochrony, niezalezna od przepisywania adresow.
+<FilesMatch "(?i)\.(php[0-9]*|phtml|pht|phar|cgi|fcgi|pl|py|sh|asp|aspx|jsp|shtml|shtm|ini|inc|sql|log|bak|zip|htaccess|htpasswd|var|phps|php-s|sapi)(\.|$)">
+    Require all denied
+</FilesMatch>
+<FilesMatch "(?i)\.(html?|css|js|mjs|json|txt|jpe?g|png|gif|webp|avif|svg|ico|woff2?|ttf|otf|eot)$">
+    SetHandler default-handler
+</FilesMatch>
+<FilesMatch "(?i)^(LICENSE|LICENCE|COPYING|NOTICE|AUTHORS|COPYRIGHT)$">
+    SetHandler default-handler
+    ForceType text/plain
+</FilesMatch>
+<IfModule mod_mime.c>
+    RemoveHandler .html .htm .css .js .mjs .json .txt .jpg .jpeg .png .gif .webp .avif .svg .ico .woff .woff2 .ttf .otf .eot
+    AddType application/javascript .js .mjs
+    AddType font/woff2 .woff2
+</IfModule>
+
+# Izolacja dokumentu HTML oraz SVG takze poza iframe.
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Robots-Tag "noindex, nofollow"
+Header always set Referrer-Policy "no-referrer"
+Header onsuccess unset Content-Security-Policy
+Header always set Content-Security-Policy "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline' https://szablony.eniverse.pl; style-src 'unsafe-inline' https://szablony.eniverse.pl; img-src https://szablony.eniverse.pl data: blob:; font-src https://szablony.eniverse.pl data:; media-src https://szablony.eniverse.pl; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors https://eniverse.pl https://www.eniverse.pl https://tkupidura.github.io"
+Header onsuccess unset X-Frame-Options
+Header always unset X-Frame-Options
+Header onsuccess unset Access-Control-Allow-Origin
+Header always set Access-Control-Allow-Origin "*"
+Header onsuccess unset Access-Control-Allow-Credentials
+Header always unset Access-Control-Allow-Credentials
+Header onsuccess unset Set-Cookie
+Header always unset Set-Cookie
+
+# Cache: jedna polityka dla zasobow, bez warunkow expr i zmiennych rewrite.
+# Wszystkie zasoby maja stale adresy; rewalidacja zamiast dlugiego cache.
+<FilesMatch "(?i)(\.(css|js|mjs|json|txt|jpe?g|png|gif|webp|avif|svg|ico|woff2?|ttf|otf|eot)$|^(LICENSE|LICENCE|COPYING|NOTICE|AUTHORS|COPYRIGHT)$)">
+    Header onsuccess unset Cache-Control
+    Header always set Cache-Control "no-cache, max-age=0, must-revalidate"
+    Header onsuccess unset Expires
+    Header always unset Expires
+</FilesMatch>
+<FilesMatch "(?i)\.html?$">
+    Header onsuccess unset Cache-Control
+    Header always set Cache-Control "no-store, max-age=0"
+    Header onsuccess unset Expires
+    Header always unset Expires
+</FilesMatch>

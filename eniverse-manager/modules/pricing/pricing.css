@@ -1,0 +1,43 @@
+/* Pricing module — scoped to its own page, aligned with Manager's shared admin style. */
+.enm-pricing .enm-pricing-file { flex-direction: row; justify-content: space-between; gap: 20px; align-items: flex-start; margin: 20px 0; }
+.enm-pricing .enm-pricing-file h2, .enm-pricing .enm-price-panel h2, .enm-pricing .enm-pricing-history h2 { margin-top: 0; }
+.enm-pricing .enm-price-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 18px; }
+.enm-pricing .enm-price-tabs .button { background: #fff; border-color: #c3c4c7; color: #3c434a; padding-inline: 13px; }
+.enm-pricing .enm-price-tabs .button:hover { background: #f6f7f7; border-color: #8c8f94; color: #1d2327; }
+.enm-pricing .enm-price-tabs .button:focus-visible { outline: 2px solid #a90420; outline-offset: 2px; box-shadow: none; }
+.enm-pricing .enm-price-tabs .enm-price-active, .enm-pricing .enm-price-tabs .enm-price-active:hover { background: #bd0523; border-color: #bd0523; color: #fff; }
+.enm-pricing .enm-price-title { margin: 20px 0 12px; font-size: 19px; }
+.enm-pricing .enm-price-list { display: grid; gap: 10px; }
+.enm-pricing .enm-price-list > .button { justify-self: start; }
+.enm-pricing .enm-price-row { display: block; padding: 0; }
+.enm-pricing .enm-price-row summary { display: flex; align-items: center; gap: 14px; cursor: pointer; padding: 18px 22px; list-style: none; }
+.enm-pricing .enm-price-row summary::-webkit-details-marker { display: none; }
+.enm-pricing .enm-price-row summary::after { content: '+'; color: #dd0629; font-size: 22px; line-height: 1; }
+.enm-pricing .enm-price-row[open] summary::after { content: '−'; }
+.enm-pricing .enm-price-row-name { font-weight: 600; flex: 1; font-size: 14px; }
+.enm-pricing .enm-price-row-summary { color: #50575e; font-size: 13px; }
+.enm-pricing .enm-price-row-body { padding: 18px 22px; border-top: 1px solid #dcdcde; display: grid; gap: 16px; }
+.enm-pricing .enm-price-panel { display: grid; gap: 16px; }
+.enm-pricing .enm-price-panel h3, .enm-pricing .enm-price-row h3 { margin: 8px 0; font-size: 14px; }
+.enm-pricing .enm-price-field { display: grid; gap: 6px; min-width: 0; font-weight: 500; }
+.enm-pricing .enm-price-field input, .enm-pricing .enm-price-field select, .enm-pricing .enm-price-field textarea { width: 100%; max-width: none; font-weight: 400; }
+.enm-pricing .enm-price-field small { color: #50575e; font-weight: 400; }
+.enm-pricing .enm-price-fields, .enm-pricing .enm-price-availability { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,230px),1fr)); gap: 14px; }
+.enm-pricing .enm-price-assign { border-top: 1px solid #dcdcde; padding-top: 12px; }
+.enm-pricing .enm-price-assign .description { margin-top: 12px; }
+.enm-pricing .enm-price-actions { border-top: 1px solid #dcdcde; padding-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+.enm-pricing .enm-price-danger { color: #b32d2e; border-color: #b32d2e; margin-left: auto; }
+.enm-pricing .enm-price-inline { display: flex; align-items: flex-end; gap: 10px; }
+.enm-pricing .enm-price-inline .enm-price-field { flex: 1; max-width: 300px; }
+/* Sticky, in normal flow (not a fixed overlay at the bottom of the viewport). */
+.enm-pricing .enm-price-savebar { position: sticky; top: 44px; z-index: 5; background: #fff; border: 1px solid #dcdcde; border-radius: 6px; margin: 16px 0 20px; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.enm-pricing .enm-price-dirty { color: #a90420; font-weight: 600; }
+.enm-pricing .enm-price-list :is(input,select,textarea,button,summary,a) { scroll-margin-top: 128px; }
+.enm-pricing .enm-pricing-history { margin-top: 0; align-items: stretch; }
+.enm-pricing .enm-pricing-history table { width: 100%; }
+.enm-pricing .enm-pricing-history td { vertical-align: middle; }
+.enm-pricing #enm-price-message { margin: 12px 0; }
+@media (max-width: 782px) { .enm-pricing .enm-pricing-file { flex-direction: column; align-items: stretch; } .enm-pricing .enm-price-savebar { top: 54px; padding: 10px 12px; flex-wrap: wrap; } .enm-pricing .enm-price-savebar .button { white-space: normal; } .enm-pricing .enm-price-list :is(input,select,textarea,button,summary,a) { scroll-margin-top: 165px; } .enm-pricing .enm-price-row summary { flex-wrap: wrap; gap: 7px; } .enm-pricing .enm-price-row-name { flex-basis: 100%; } .enm-pricing .enm-price-row-summary { font-size: 12px; flex: 1; } .enm-pricing .enm-pricing-history { overflow-x: auto; } .enm-pricing .enm-price-row-body { padding: 14px; } }
+
+@media (max-width: 600px) { .enm-pricing .enm-price-savebar { top: 0; } }
+@media (max-height: 360px) { .enm-pricing .enm-price-savebar { position: static; } }
