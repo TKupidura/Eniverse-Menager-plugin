@@ -220,9 +220,7 @@
         const savebar = el('div', {class:'enm-price-savebar'},
             el('span', {id:'enm-price-status',role:'status'}),
             button('Zapisz zmiany w cenniku', () => {
-                if (confirm('Zapisać zmiany w aktywnym pricing.js? Zostaną zastosowane po ponownym załadowaniu kalkulatora.')) {
-                    request('enm_pricing_save', {data:JSON.stringify(data)});
-                }
+                request('enm_pricing_save', {data:JSON.stringify(data)});
             }, 'button button-primary', {id:'enm-price-save'}));
         let content;
         if (active === 'historia') content = history;

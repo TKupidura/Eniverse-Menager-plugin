@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Eniverse Manager
  * Description: Biblioteka szablonów, formularze i cennik kalkulatorów Eniverse w jednym panelu.
- * Version: 1.4
+ * Version: 1.5
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: Eniverse Agency
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 final class Plugin {
-    const VERSION = '1.4';
+    const VERSION = '1.5';
 
     /** @var array<string, bool> Modules owned by this plugin for the current request. */
     private static $loaded = array(
