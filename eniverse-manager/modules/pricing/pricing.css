@@ -1,6 +1,5 @@
 /* Pricing module — scoped to its own page, aligned with Manager's shared admin style. */
-.enm-pricing .enm-pricing-file { flex-direction: row; justify-content: space-between; gap: 20px; align-items: flex-start; margin: 20px 0; }
-.enm-pricing .enm-pricing-file h2, .enm-pricing .enm-price-panel h2, .enm-pricing .enm-pricing-history h2 { margin-top: 0; }
+.enm-pricing .enm-price-panel h2, .enm-pricing .enm-pricing-history h2 { margin-top: 0; }
 .enm-pricing .enm-price-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 18px; }
 .enm-pricing .enm-price-tabs .button { background: #fff; border-color: #c3c4c7; color: #3c434a; padding-inline: 13px; }
 .enm-pricing .enm-price-tabs .button:hover { background: #f6f7f7; border-color: #8c8f94; color: #1d2327; }
@@ -37,7 +36,7 @@
 .enm-pricing .enm-pricing-history table { width: 100%; }
 .enm-pricing .enm-pricing-history td { vertical-align: middle; }
 .enm-pricing #enm-price-message { margin: 12px 0; }
-@media (max-width: 782px) { .enm-pricing .enm-pricing-file { flex-direction: column; align-items: stretch; } .enm-pricing .enm-price-savebar { top: 54px; padding: 10px 12px; flex-wrap: wrap; } .enm-pricing .enm-price-savebar .button { white-space: normal; } .enm-pricing .enm-price-list :is(input,select,textarea,button,summary,a) { scroll-margin-top: 165px; } .enm-pricing .enm-price-row summary { flex-wrap: wrap; gap: 7px; } .enm-pricing .enm-price-row-name { flex-basis: 100%; } .enm-pricing .enm-price-row-summary { font-size: 12px; flex: 1; } .enm-pricing .enm-pricing-history { overflow-x: auto; } .enm-pricing .enm-price-row-body { padding: 14px; } }
+@media (max-width: 782px) { .enm-pricing .enm-price-savebar { top: 54px; padding: 10px 12px; flex-wrap: wrap; } .enm-pricing .enm-price-savebar .button { white-space: normal; } .enm-pricing .enm-price-list :is(input,select,textarea,button,summary,a) { scroll-margin-top: 165px; } .enm-pricing .enm-price-row summary { flex-wrap: wrap; gap: 7px; } .enm-pricing .enm-price-row-name { flex-basis: 100%; } .enm-pricing .enm-price-row-summary { font-size: 12px; flex: 1; } .enm-pricing .enm-pricing-history { overflow-x: auto; } .enm-pricing .enm-price-row-body { padding: 14px; } }
 
 @media (max-width: 600px) { .enm-pricing .enm-price-savebar { top: 0; } }
 @media (max-height: 360px) { .enm-pricing .enm-price-savebar { position: static; } }

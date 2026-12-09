@@ -29,8 +29,8 @@ final class Admin {
     public static function register_menu() {
         add_menu_page( 'Eniverse Manager', 'Eniverse Manager', 'manage_options', self::MENU, array( __CLASS__, 'dashboard' ), 'dashicons-screenoptions', 26 );
         add_submenu_page( self::MENU, 'Pulpit', 'Pulpit', 'manage_options', self::MENU, array( __CLASS__, 'dashboard' ) );
-        add_submenu_page( self::MENU, 'Cennik kalkulatora', 'Cennik kalkulatora', 'manage_options', self::PRICING, array( \Eniverse\Manager\Pricing\Admin::class, 'render' ) );
-        $hook = add_submenu_page( self::MENU, 'Diagnostyka', 'Diagnostyka', 'manage_options', self::DIAGNOSTICS, array( __CLASS__, 'diagnostics' ) );
+        add_submenu_page( self::MENU, 'Kalkulatory i Pakiety', 'Kalkulatory i Pakiety', 'manage_options', self::PRICING, array( \Eniverse\Manager\Pricing\Admin::class, 'render' ) );
+        $hook = add_submenu_page( self::MENU, 'Informacje i diagnostyka', 'Informacje i diagnostyka', 'manage_options', self::DIAGNOSTICS, array( __CLASS__, 'diagnostics' ) );
         if ( $hook ) {
             add_action( 'load-' . $hook, array( __CLASS__, 'verify_diagnostic_request' ) );
         }
@@ -160,11 +160,11 @@ final class Admin {
         if ( ! current_user_can( 'manage_options' ) ) {
             return;
         }
-        echo '<div class="wrap enm-wrap"><div class="enm-heading"><div><p class="enm-eyebrow">ENIVERSE</p><h1>Eniverse Manager</h1><p>Zarządzaj szablonami, formularzami i cennikiem kalkulatora w jednym miejscu.</p></div><span class="enm-version">' . esc_html( Plugin::VERSION ) . '</span></div><div class="enm-grid">';
+        echo '<div class="wrap enm-wrap"><div class="enm-heading"><div><p class="enm-eyebrow">ENIVERSE</p><h1>Eniverse Manager</h1><p>Zarządzaj szablonami, formularzami, kalkulatorami i pakietami w jednym miejscu.</p></div><span class="enm-version">' . esc_html( Plugin::VERSION ) . '</span></div><div class="enm-grid">';
         self::card( 'Szablony', 'Biblioteka projektów, import ZIP, miniatury i publikacja demo.', Plugin::has_module( 'templates' ) ? admin_url( self::TEMPLATES ) : '', 'Zarządzaj szablonami', 'dashicons-layout' );
         self::card( 'Formularze i e-maile', 'Przypisania Contact Form 7, integracja API i wyceny PDF.', Plugin::has_module( 'quote_mail' ) ? self::url( self::QUOTE_MAIL ) : '', 'Zarządzaj formularzami', 'dashicons-email-alt' );
-        self::card( 'Cennik kalkulatora', 'Ceny pakietów, dodatków, rozliczenia i kopie zapasowe pricing.js.', self::url( self::PRICING ), 'Zarządzaj cennikiem', 'dashicons-calculator' );
-        self::card( 'Diagnostyka pomocnicza', 'Niezależne narzędzia do rozpoznawania usterek. Nie wpływają na działanie modułów.', self::url( self::DIAGNOSTICS ), 'Otwórz diagnostykę', 'dashicons-admin-tools' );
+        self::card( 'Kalkulatory i Pakiety', 'Zarządzaj kalkulatorami, cenami pakietów, dodatkami i rozliczeniami.', self::url( self::PRICING ), 'Zarządzaj kalkulatorami', 'dashicons-calculator' );
+        self::card( 'Informacje i diagnostyka', 'Pliki cenników, ścieżki i niezależne narzędzia do rozpoznawania usterek.', self::url( self::DIAGNOSTICS ), 'Otwórz informacje i diagnostykę', 'dashicons-admin-tools' );
         echo '</div></div>';
     }
 
@@ -182,7 +182,9 @@ final class Admin {
         if ( ! current_user_can( 'manage_options' ) ) {
             return;
         }
-        echo '<div class="wrap enm-wrap"><div class="enm-heading"><div><p class="enm-eyebrow">ENIVERSE MANAGER</p><h1>Diagnostyka pomocnicza</h1><p>Wybierz moduł, który chcesz sprawdzić. Otwarcie tej strony nie uruchamia testów i nie zmienia ustawień.</p></div></div><div class="enm-grid enm-grid-two">';
+        echo '<div class="wrap enm-wrap"><div class="enm-heading"><div><p class="enm-eyebrow">ENIVERSE MANAGER</p><h1>Informacje i diagnostyka</h1><p>Informacje o plikach kalkulatorów i pomocnicze narzędzia diagnostyczne. Otwarcie tej strony nie uruchamia testów i nie zmienia ustawień.</p></div></div>';
+        \Eniverse\Manager\Pricing\Catalog::render_information();
+        echo '<h2>Diagnostyka modułów</h2><div class="enm-grid enm-grid-two">';
         self::card( 'Szablony', 'Sprawdź środowisko PHP, katalog projektów i subdomenę demo.', Plugin::has_module( 'templates' ) ? self::url( 'etm-diagnostics' ) : '', 'Diagnostyka szablonów', 'dashicons-layout' );
         self::card( 'Formularze i e-maile', 'Sprawdź przypisania formularzy, CF7 i konfigurację API. Nie wysyła testowych wiadomości.', Plugin::has_module( 'quote_mail' ) ? wp_nonce_url( add_query_arg( 'eniverse_check', '1', self::url( self::DIAGNOSTICS ) ), 'eniverse_quote_api_check' ) : '', 'Diagnostyka formularzy', 'dashicons-email-alt' );
         echo '</div>';

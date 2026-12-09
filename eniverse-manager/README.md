@@ -1,4 +1,6 @@
-# Eniverse Manager 1.5
+# Eniverse Manager 1.6
+
+Wersja 1.6 dodaje wybór kalkulatora (Strony internetowe / E-commerce) oraz sekcję plików w zakładce Informacje i diagnostyka. E-commerce jest zaślepką, a jego planowana ścieżka nie jest odczytywana ani tworzona. Rejestr `modules/pricing/catalog.php` jest punktem rozszerzenia o kolejne dedykowane edytory; ich zapis, walidacja i historia muszą być niezależne. Cennik WWW, jego ścieżka, historia i zabezpieczenia pozostają bez zmian.
 
 Wersja 1.5 usuwa dodatkowe okno potwierdzenia zapisu cennika. Kliknięcie „Zapisz zmiany w cenniku” od razu wysyła żądanie zapisu; potwierdzenia usuwania i przywracania kopii, walidacja, komunikaty powodzenia/błędów oraz ochrona niezapisanych zmian pozostają bez zmian.
 
@@ -8,7 +10,7 @@ Wersja 1.4 integruje Eniverse Templates Manager 2.2.0. Moduły Quote Mail i Cenn
 
 1. Zakończ trwające importy. Zapisz kopię bazy WordPressa, całego `public_html/szablony/` wraz z ukrytymi katalogami, plików wtyczek, uploads i aktywnego `wp-content/eniverse-calculator/websites/pricing.js`. Zachowaj też kopię aktualnego `.htaccess` w `szablony/`.
 2. Sprawdź `public_html/szablony/.htaccess`. Jeśli wdrożono już Templates Manager 2.2.0 i odpowiednią konfigurację, nie podmieniaj jej ponownie. W przeciwnym razie użyj dostarczonego wzorca `eniverse-manager/modules/templates/htaccess-szablony-2.2.0.txt` (zmień nazwę na `.htaccess`). Jeżeli plik jest indywidualnie dostosowany, najpierw porównaj reguły i zachowaj konieczne ustawienia hostingu. Nie zmieniaj głównego `.htaccess` WordPressa. Przed przełączeniem wtyczki sprawdź konfigurację na subdomenie.
-3. Jeśli Eniverse Manager jest już zainstalowany: Wtyczki → Dodaj nową → Wyślij wtyczkę na serwer → `eniverse-manager-1.5.zip` → zastąp obecną wersję. Jeżeli nadal działają osobne wtyczki, zainstaluj Manager bez aktywowania; wyłącz Templates Manager i Quote Mail, następnie aktywuj Manager. Nie usuwaj starych wtyczek. Contact Form 7 pozostaje aktywny. Nie uruchamiaj równocześnie samodzielnych modułów i Managera.
+3. Jeśli Eniverse Manager jest już zainstalowany: Wtyczki → Dodaj nową → Wyślij wtyczkę na serwer → `eniverse-manager-1.6.zip` → zastąp obecną wersję. Jeżeli nadal działają osobne wtyczki, zainstaluj Manager bez aktywowania; wyłącz Templates Manager i Quote Mail, następnie aktywuj Manager. Nie usuwaj starych wtyczek. Contact Form 7 pozostaje aktywny. Nie uruchamiaj równocześnie samodzielnych modułów i Managera.
 4. W panelu Szablony sprawdź bibliotekę, klucz ScreenshotOne, podglądy i adresy demo. Projekty już uporządkowane w 2.2.0 nie wymagają ponownego importu ani porządkowania. W przypadku starych projektów można użyć „Migracja demo” → „Uporządkuj katalog”, najpierw dla pojedynczego projektu. Nie uruchamiaj masowego czyszczenia. Katalog prywatny może zostać automatycznie przemianowany z `.etm-private` na `.szablony-private` podczas wejścia administratora, zgodnie z mechanizmem wersji 2.2.0; jeśli oba istnieją, wtyczka zgłosi problem i nie scali ich samodzielnie.
 5. Zweryfikuj istniejące dema, galerię kalkulatora, import i wymianę ZIP, generowanie miniatur. Przetestuj formularz ofertowy, PDF Lead i dodatkowego odbiorcę, sprawdź skrzynki. Sprawdź odczyt cen. Diagnostyka nie jest warunkiem wykonania tych operacji.
 

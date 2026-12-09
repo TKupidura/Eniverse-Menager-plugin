@@ -29,3 +29,16 @@
     .enm-admin .enm-card { padding: 20px; }
     .enm-admin .enm-settings .form-table th { width: auto; }
 }
+
+/* Calculator selector and read-only information, shared between both screens. */
+.enm-admin .enm-calculator-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: 14px; margin: 20px 0 24px; }
+.enm-admin .enm-calculator-choice { position: relative; gap: 8px; padding: 18px 22px; text-decoration: none; color: #1d2327; border: 2px solid #dcdcde; }
+.enm-admin .enm-calculator-choice:hover, .enm-admin .enm-calculator-choice.is-selected { color: #1d2327; border-color: #dd0629; }
+.enm-admin .enm-calculator-choice:focus-visible { outline: 2px solid #a90420; outline-offset: 3px; box-shadow: none; }
+.enm-admin .enm-calculator-choice > .dashicons { width: 40px; height: 40px; font-size: 24px; }
+.enm-admin .enm-calculator-label { font-size: 17px; font-weight: 600; }
+.enm-admin .enm-calculator-status { color: #50575e; font-size: 13px; }
+.enm-admin .enm-calculator-file h3, .enm-admin .enm-calculator-placeholder h2 { margin: 0 0 10px; font-size: 17px; }
+.enm-admin .enm-calculator-file code { white-space: normal; overflow-wrap: anywhere; }
+.enm-admin .enm-calculator-file .description { font-size: 13px; margin-bottom: 5px; }
+.enm-admin .enm-calculator-file > .button { margin-top: auto; }
